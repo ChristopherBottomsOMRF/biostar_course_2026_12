@@ -1,6 +1,13 @@
 
 # Make sure we run in bash.
 SHELL = bash
+.SHELLFLAGS = -eu -o pipefail -c
+
+# Special rule that causes Make to delete files whose creation was interrupted
+.DELETE_ON_ERROR:
+
+# List rules that are just rules (not files to be created)
+.PHONY: all clean fastq igv pixi vcf
 
 # Accession number for reference genome.
 ACC ?= AF086833
@@ -49,14 +56,15 @@ ADAPTER_FASTA = adapter.fa
 # The BWA index.
 IDX=${REF}.amb
 
-# Phony targets instruct make to use these as rules only.
-.PHONY: data vcf
 
 
 # Check that the GNU make version is 4 or higher.
 MAKE_MAJOR := $(firstword $(subst ., ,$(MAKE_VERSION)))
+
+# Store a literal octothorpe in the variable/macro named HASH
 HASH := \#
 
+# ifneq means IF Not EQual
 ifneq ($(firstword $(sort 4 $(MAKE_MAJOR))),4)
     $(info $(HASH) This Makefile needs make version 4 or higher.)
     $(info $(HASH) Activate the bioinfo environment.)
@@ -105,7 +113,9 @@ ${IDX}: ${REF}
 	echo ${IDX}
 
 # Download a subset (test) of the SRA data.
-${R1} ${R2}:
+# & tells us that these two outputs are generated at the same time and prevents
+# the rule from running twice at once
+${R1} ${R2} &:
 	mkdir -p $(dir ${R1})
 	fastq-dump -F -X ${LIMIT} --split-3 -O $(dir ${R1}) ${SRR}
 
@@ -113,7 +123,9 @@ fastq: ${R1} ${R2}
 	ls -l ${R1} ${R2}
 
 # Apply quality control to the reads.
-${Q1} ${Q2}: ${R1} ${R2}
+# & tells us that these two outputs are generated at the same time and prevents
+# the rule from running twice at once
+${Q1} ${Q2} &: ${R1} ${R2}
 
 	# Generate both adapters.
 	echo ">illumina" > ${ADAPTER_FASTA}
@@ -166,6 +178,4 @@ igv:
 
 	# Load the VCF file
 	echo "load ${PWD}/${VCF}" | ${IGV}
-
-.PHONY: install clean vcf fastq
 
