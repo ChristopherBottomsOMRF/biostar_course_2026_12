@@ -35,9 +35,11 @@ ROOT=${SRR}-${ACC}
 
 # Alignment file.
 BAM=bam/${ROOT}.bam
+BAI=bam/${ROOT}.bam.bai
 
 # Variant file.
 VCF=vcf/${ROOT}.vcf.gz
+CSI=vcf/${ROOT}.vcf.gz.csi
 
 # The annotated VCF file.
 ANN=vcf/${ROOT}.annotated.vcf.gz
@@ -49,6 +51,10 @@ R2=fastq/${SRR}_2.fastq
 # Name of the quality trimmed read pairs.
 Q1=fastq/${SRR}_1P.fq
 Q2=fastq/${SRR}_2P.fq
+
+# unpaired reads
+U1=fastq/${SRR}_1U.fq
+U2=fastq/${SRR}_2U.fq
 
 # Name of the adapter FASTA file.
 ADAPTER_FASTA = adapter.fa
@@ -93,7 +99,8 @@ all:
 
 # Removes created files
 clean:
-	rm -rf ${R1} ${R2} ${Q1} ${Q2} ${BAM} ${VCF} ${GFF} ${REF}
+	rm -rf ${R1} ${R2} ${Q1} ${Q2} ${U1} ${U2} ${BAM} ${BAI} ${VCF} ${CSI} ${GFF} ${REF}
+	rmdir $(dir ${R1}) $(dir ${VCF}) $(dir ${BAM})
 
 # Rule to make the GFF file.
 ${GFF}:
