@@ -74,7 +74,7 @@ endif
 # Check that required executables exist.
 EXE = bio bwa samtools bcftools trimmomatic
 K := $(foreach exec,$(EXE),\
-        $(if $(shell which $(exec)),ok,$(error "Program: $(exec) not found.")))
+        $(if $(shell command -v $(exec)),ok,$(error "Program: $(exec) not found.")))
 
 # Print usage.
 all:
