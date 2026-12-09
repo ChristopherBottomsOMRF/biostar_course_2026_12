@@ -1,0 +1,23 @@
+#!/usr/bin/bash -l
+
+mkdir 01_Welcome
+mkdir 02_Get_Started
+mkdir 03_Unix_Command_Line
+mkdir 04_Genomic_Data
+mkdir 05_Genome_Visualization
+mkdir 06_Sequence_Data
+mkdir 07_Short_Read_Alignments
+mkdir 08_Structural_Variants
+mkdir 09_Genomic_Variation
+mkdir 10_Predict_Variant_Effects
+mkdir 11_Automate_Workflows
+mkdir 12_Statistical_Environment
+mkdir 13_Epigenomic_Profiling
+mkdir 14_RNA-Seq_Basics
+mkdir 15_Coding_with_the_AI
+mkdir 16_RNA-Seq_Processing
+mkdir 17_Differential_Expression
+mkdir 18_Heatmaps_and_PCA
+mkdir 19_Gene_Ontology
+mkdir 20_Functional_Analysis
+mkdir 21_Reproducing_Research
