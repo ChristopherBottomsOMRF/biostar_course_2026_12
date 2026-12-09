@@ -1,8 +1,8 @@
 
 base_URL ?= http://ftp.ebi.ac.uk/pub/ensemblorganisms/GCA/015/741/225/1/ensembl/2023_07
 
-# "?=" indicates that we should use $URL as defined before running this file.
-# However, if that doesn't exist, use the indicated default
+# "?=" cause the Makefile to simply use a predefined environment variable of the
+# same name, if it exists. Otherwise, it uses the indicated default.
 fasta_URL ?= $(base_URL)/genome/unmasked.fa.gz
 gtf_URL ?= $(base_URL)/geneset/genes.gtf.gz
 
