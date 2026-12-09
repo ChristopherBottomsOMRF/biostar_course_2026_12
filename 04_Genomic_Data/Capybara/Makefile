@@ -3,15 +3,15 @@ base_URL ?= http://ftp.ebi.ac.uk/pub/ensemblorganisms/GCA/015/741/225/1/ensembl/
 
 # "?=" cause the Makefile to simply use a predefined environment variable of the
 # same name, if it exists. Otherwise, it uses the indicated default.
-fasta_URL ?= $(base_URL)/genome/unmasked.fa.gz
+fasta_URL ?= $(base_URL)/genome/unmasked.fa.bgz
 gtf_URL ?= $(base_URL)/geneset/genes.gtf.gz
 
 # Store just final filename (everything after last /) as own variable
 fasta_GZ := $(notdir $(fasta_URL))
 gtf_GZ := $(notdir $(gtf_URL))
 
-# Strip off trailing .gz to create filenames
-fasta := $(fasta_GZ:.gz=)
+# Strip off trailing .bgz or .gz to create filenames
+fasta := $(fasta_GZ:.bgz=)
 gtf := $(gtf_GZ:.gz=)
 
 summary := $(gtf:.gtf=)_summary.txt
@@ -20,7 +20,7 @@ summary := $(gtf:.gtf=)_summary.txt
 # a file named "all" in your directory would preempt running the "all" rule)
 .PHONY: all
 
-all: $(summary)
+all: $(summary) $(fasta)
 
 # Download the compressed file ($@ means target of rule)
 $(gtf_GZ):
@@ -38,7 +38,7 @@ $(gtf): $(gtf_GZ)
 # Decompress, but don't throw away the .gz file so make doesn't try to remake it
 # later.  ($< means first prerequisite of rule)
 $(fasta): $(fasta_GZ)
-	pigz --decompress --to-stdout $< > $@
+	pbgzip -d -c $< > $@
 
 $(summary): $(gtf)
 	agat_sp_statistics.pl --gff $< --output $@
