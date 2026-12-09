@@ -1,3 +1,10 @@
+# Make sure we run in bash.
+SHELL = bash
+.SHELLFLAGS = -eu -o pipefail -c
+
+# Special rule that causes Make to delete files whose creation was interrupted
+.DELETE_ON_ERROR:
+
 
 base_URL ?= http://ftp.ebi.ac.uk/pub/ensemblorganisms/GCA/015/741/225/1/ensembl/2023_07
 
