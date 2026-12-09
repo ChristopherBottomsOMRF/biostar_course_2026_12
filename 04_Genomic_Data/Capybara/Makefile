@@ -1,0 +1,44 @@
+
+base_URL ?= http://ftp.ebi.ac.uk/pub/ensemblorganisms/GCA/015/741/225/1/ensembl/2023_07
+
+# "?=" indicates that we should use $URL as defined before running this file.
+# However, if that doesn't exist, use the indicated default
+fasta_URL ?= $(base_URL)/genome/unmasked.fa.gz
+gtf_URL ?= $(base_URL)/geneset/genes.gtf.gz
+
+# Store just final filename (everything after last /) as own variable
+fasta_GZ := $(notdir $(fasta_URL))
+gtf_GZ := $(notdir $(gtf_URL))
+
+# Strip off trailing .gz to create filenames
+fasta := $(fasta_GZ:.gz=)
+gtf := $(gtf_GZ:.gz=)
+
+summary := $(gtf:.gtf=)_summary.txt
+
+# indicate rules that are just rules, not filenames to be created (otherwise
+# a file named "all" in your directory would preempt running the "all" rule)
+.PHONY: all
+
+all: $(summary)
+
+# Download the compressed file ($@ means target of rule)
+$(gtf_GZ):
+	curl --silent --show-error --location --output $@ $(gtf_URL)
+
+# Download the compressed file ($@ means target of rule)
+$(fasta_GZ):
+	curl --silent --show-error --location --output $@ $(fasta_URL)
+
+# Decompress, but don't throw away the .gz file so make doesn't try to remake it
+# later.  ($< means first prerequisite of rule)
+$(gtf): $(gtf_GZ)
+	pigz --decompress --to-stdout $< > $@
+
+# Decompress, but don't throw away the .gz file so make doesn't try to remake it
+# later.  ($< means first prerequisite of rule)
+$(fasta): $(fasta_GZ)
+	pigz --decompress --to-stdout $< > $@
+
+$(summary): $(gtf)
+	agat_sp_statistics.pl --gff $< --output $@
