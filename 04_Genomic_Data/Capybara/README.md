@@ -11,4 +11,12 @@
 
 # IGV Screenshots
 
-![Multiple GAPDH transcripts shown](images/igv_GAPDH.png)
+## GAPDH shown in Capybara GFF3 file
+![GAPDH shown in GFF3 file](images/Capybara_gff3_GAPDH.png)
+
+## Zoom in on GAPDH transcript, showing reading frames on coding strand
+![Zoom in on GAPDH transcript, showing reading frames on coding strand](images/Capybara_codons_coding_strand.png)
+
+## Zoom in on GAPDH transcript, showing reading frames on noncoding strand
+![Zoom in on GAPDH transcript, showing reading frames on noncoding strand](images/Capybara_codons_noncoding_strand.png)
+
