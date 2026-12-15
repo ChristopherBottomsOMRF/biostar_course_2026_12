@@ -20,3 +20,5 @@
 ## Zoom in on GAPDH transcript, showing reading frames on noncoding strand
 ![Zoom in on GAPDH transcript, showing reading frames on noncoding strand](images/Capybara_codons_noncoding_strand.png)
 
+## Slight zoom out from GAPDH transcript to show gene density
+![Slight zoom out from GAPDH transcript to show gene density](images/zoom_out_from_GAPDH.png)
