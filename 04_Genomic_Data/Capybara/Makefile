@@ -17,6 +17,8 @@ gtf_URL ?= $(base_URL)/geneset/genes.gtf.gz
 fasta_GZ := $(notdir $(fasta_URL))
 gtf_GZ := $(notdir $(gtf_URL))
 
+.SECONDARY: $(fasta_GZ) $(gtf_GZ)
+
 # Strip off trailing .bgz or .gz to create filenames
 fasta := $(fasta_GZ:.bgz=)
 gtf := $(gtf_GZ:.gz=)
