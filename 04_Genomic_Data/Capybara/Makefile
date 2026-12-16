@@ -20,7 +20,7 @@ gtf_GZ := $(notdir $(gtf_URL))
 # By default, if `make` sees a missing prequisite (prereq), it will (re)create
 # it and then (re)create its corresponding target.
 # `make` creates .SECONDARY and .INTERMEDIATE prereqs only if their target(s)
-# is(are) missing, but doesn't recreate targets for missing/newer prereqs.
+# is(are) missing, but doesn't recreate targets for missing prereqs.
 # `make` also deletes .INTERMEDIATE preqs when their targets exist.
 .SECONDARY: $(fasta_GZ) $(gtf_GZ)
 
