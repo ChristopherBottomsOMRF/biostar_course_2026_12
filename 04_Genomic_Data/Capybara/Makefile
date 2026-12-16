@@ -17,6 +17,11 @@ gtf_URL ?= $(base_URL)/geneset/genes.gtf.gz
 fasta_GZ := $(notdir $(fasta_URL))
 gtf_GZ := $(notdir $(gtf_URL))
 
+# By default, if `make` sees a missing prequisite (prereq), it will (re)create
+# it and then (re)create its corresponding target.
+# `make` creates .SECONDARY and .INTERMEDIATE prereqs only if their target(s)
+# is(are) missing, but doesn't recreate targets for missing/newer prereqs.
+# `make` also deletes .INTERMEDIATE preqs when their targets exist.
 .SECONDARY: $(fasta_GZ) $(gtf_GZ)
 
 # Strip off trailing .bgz or .gz to create filenames
