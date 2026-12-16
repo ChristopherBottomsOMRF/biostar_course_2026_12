@@ -21,13 +21,15 @@ gtf_GZ := $(notdir $(gtf_URL))
 fasta := $(fasta_GZ:.bgz=)
 gtf := $(gtf_GZ:.gz=)
 
-summary := $(gtf:.gtf=)_summary.txt
+genes_summary := $(gtf:.gtf=)_annotation_summary.txt
+
+genome_summary := $(fasta:.fa=)_genome_summary.txt
 
 # indicate rules that are just rules, not filenames to be created (otherwise
 # a file named "all" in your directory would preempt running the "all" rule)
 .PHONY: all
 
-all: $(summary) $(fasta)
+all: $(genes_summary) $(genome_summary)
 
 # Download the compressed file ($@ means target of rule)
 $(gtf_GZ):
@@ -47,5 +49,8 @@ $(gtf): $(gtf_GZ)
 $(fasta): $(fasta_GZ)
 	pbgzip -d -c $< > $@
 
-$(summary): $(gtf)
+$(genes_summary): $(gtf)
 	agat_sp_statistics.pl --gff $< --output $@
+
+$(genome_summary): $(fasta)
+	seqkit stats $< > $@
